@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wingozo - Premium Interactive Entertainment Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+    <style>
+        :root {
+            --primary: #7B68EE;
+            --secondary: #20B2AA;
+            --accent: #FFA500;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --text: #1E293B;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --border-radius: 20px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1E293B 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(123, 104, 238, 0.3);
+            padding: 18px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--light);
+            text-shadow: 0 0 12px rgba(123, 104, 238, 0.6);
+        }
+        
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(123, 104, 238, 0.25), transparent 35%),
+                        radial-gradient(circle at bottom left, rgba(32, 178, 170, 0.25), transparent 35%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            padding-top: 90px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(123, 104, 238, 0.35);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(123, 104, 238, 0.5);
+            background: linear-gradient(to right, var(--primary), #8A78F0);
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff !important;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 55px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .game-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+            border-color: rgba(123, 104, 238, 0.5);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        footer {
+            background: #0A0E1A;
+            padding: 70px 0 35px;
+            margin-top: 70px;
+        }
+        
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            margin-right: 12px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-6px);
+        }
+        
+        /* Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow {
+            text-shadow: 0 0 12px rgba(123, 104, 238, 0.6);
+        }
+        
+        .page-content {
+            padding: 110px 0;
+            min-height: 70vh;
+        }
+        
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        
+        .content-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        /* Age verification modal */
+        .age-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .age-content {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            padding: 45px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 550px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Cookie consent banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 24px;
+            box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35);
+            z-index: 1000;
+            border-top: 1px solid rgba(123, 104, 238, 0.3);
+        }
+        
+        /* NEW HERO DESIGN */
+        .hero-container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg-new {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><defs><pattern id="grain" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="50" cy="50" r="40" fill="%237B68EE" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            z-index: -1;
+        }
+        
+        .hero-graphic {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.15;
+            filter: blur(40px);
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation: pulse 8s infinite alternate;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            left: -50px;
+            animation: pulse 12s infinite alternate;
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 20%;
+            animation: pulse 10s infinite alternate;
+        }
+        
+        .hero-content-new {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--light);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-feature i {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+        
+        .hero-image-container {
+            position: relative;
+            margin-top: 3rem;
+            perspective: 1000px;
+        }
+        
+        .hero-main-image {
+            width: 80%;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: rotate3d(0.5, 1, 0, 15deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-main-image:hover {
+            transform: rotate3d(0, 0, 0, 0deg);
+        }
+        
+        .hero-main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 10%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+        
+        .floating-element:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        
+        .element {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .element-1 {
+            background: linear-gradient(135deg, var(--primary), #6A5ACD);
+        }
+        
+        .element-2 {
+            background: linear-gradient(135deg, var(--secondary), #2E8B57);
+        }
+        
+        .element-3 {
+            background: linear-gradient(135deg, var(--accent), #FF8C00);
+        }
+        
+        .element-4 {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 0.3; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .hero-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0A0E1A 0%, #131725 100%);
+            padding: 3.5rem 0 1.8rem;
+            color: #F8FAFC;
+        }
+        
+        footer h4, footer h5 {
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        footer a {
+            color: #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin-right: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-4px);
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .about-section {
+            background: #131725;
+            padding: 4.5rem 0;
+            color: #e9ecef;
+        }
+        
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .accordion-button {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: rgba(123, 104, 238, 0.2);
+            color: var(--accent);
+            border-color: rgba(123, 104, 238, 0.3);
+        }
+        
+        .accordion-body {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: none;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .alert-dark {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body data-site-type="interactive-entertainment" data-company="wingozo">
+    <!-- Age Verification Modal -->
+    <div id="age-modal" class="age-modal">
+        <div class="age-content">
+            <h2 class="mb-4">Age Verification</h2>
+            <p class="mb-4">Our interactive entertainment platform is accessible to individuals aged 18 years or older.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary" onclick="verifyAge(true)">I'm 18 or above</button>
+                <button class="btn btn-outline-light" onclick="verifyAge(false)">I'm below 18</button>
+            </div>
+            <p class="mt-4 small">Wingozo offers interactive entertainment experiences exclusively. No real currency gaming occurs on our platform.</p>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner" style="display: none;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0">Our website employs cookies to enhance your browsing experience. By continuing to navigate this site, you consent to our use of cookies.</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-sm btn-primary" onclick="acceptCookies()">Accept</button>
+                    <button class="btn btn-sm btn-outline-light" onclick="document.getElementById('cookie-banner').style.display = 'none'">Decline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dice-d20 me-2"></i>Wing<span>ozo</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Experiences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- NEW HERO SECTION -->
+        <section class="hero-container">
+            <div class="hero-bg-new"></div>
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+            
+            <div class="floating-element">
+                <div class="element element-1">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+            </div>
+            
+            <div class="floating-element">
+                <div class="element element-2">
+                    <i class="fas fa-trophy"></i>
+                </div>
+            </div>
+            
+            <div class="floating-element">
+                <div class="element element-3">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            
+            <div class="floating-element">
+                <div class="element element-4">
+                    <i class="fas fa-gem"></i>
+                </div>
+            </div>
+            
+            <div class="container hero-content-new">
+                <h1 class="hero-title">Elevate Your Play Experience</h1>
+                <p class="hero-subtitle">Discover Wingozo - where cutting-edge interactive entertainment meets social connection. Enjoy premium gaming experiences with no real currency involvement.</p>
+                
+                <div class="hero-cta">
+                    <a href="play.html" class="btn btn-primary btn-lg">Explore Experiences</a>
+                    <a href="#features" class="btn btn-outline-light btn-lg">Learn More</a>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% Secure Platform</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-gift"></i>
+                        <span>Daily Rewards</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-rocket"></i>
+                        <span>Premium Experiences</span>
+                    </div>
+                </div>
+                
+                <div class="hero-image-container">
+                    <div class="hero-main-image">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#7B68EE;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFA500;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#7B68EE;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="800" height="400" fill="#0F172A" rx="20" ry="20"/>
+                            
+                            <!-- Abstract shapes -->
+                            <circle cx="200" cy="150" r="80" fill="url(#grad1)" opacity="0.8"/>
+                            <circle cx="600" cy="150" r="70" fill="url(#grad2)" opacity="0.8"/>
+                            <rect x="350" y="100" width="100" height="200" rx="15" fill="url(#grad3)" opacity="0.7"/>
+                            
+                            <!-- Game elements -->
+                            <polygon points="400,100 450,180 350,180" fill="#F8FAFC" opacity="0.9"/>
+                            <circle cx="400" cy="240" r="30" fill="#7B68EE" opacity="0.9"/>
+                            <rect x="300" y="300" width="200" height="40" rx="10" fill="#20B2AA" opacity="0.8"/>
+                            
+                            <!-- Floating elements -->
+                            <circle cx="100" cy="300" r="20" fill="#FFA500" opacity="0.7"/>
+                            <rect x="700" y="50" width="40" height="40" rx="8" fill="#7B68EE" opacity="0.7"/>
+                            <circle cx="150" cy="50" r="25" fill="#20B2AA" opacity="0.7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Moved above About Us) -->
+        <section class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Frequently Asked Questions</h2>
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-8">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Is real money involved on this platform?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        No, Wingozo is an interactive entertainment website designed purely for recreational purposes. No real currency transactions occur, and you cannot win actual money or valuable prizes.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        What are the age requirements?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        You must be at least 18 years old to access and enjoy the interactive experiences on our platform.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How is my personal information protected?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        We prioritize your privacy and security. Advanced protection measures safeguard your personal data. Please review our Privacy Policy for comprehensive information.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title mb-4">About Wingozo</h2>
+                    <p class="lead mb-4">Wingozo creates themed interactive experiences tailored for casual players who appreciate engaging entertainment. Our offerings focus on simplicity, vibrant visuals, and self-contained gameplay, completely free from financial elements. Our expanding collection of accessible titles is designed for moments of enjoyment. All experiences are complimentary and intended for users aged 18 and above.</p>
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i> All our interactive experiences are crafted purely for entertainment and contain no real-money features.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Why Choose Wingozo</h2>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h4>Premium Interactive Entertainment</h4>
+                            <p>Access numerous high-quality interactive experiences from leading developers featuring impressive visuals and engaging mechanics.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <h4>Daily Rewards & Incentives</h4>
+                            <p>Receive daily login bonuses. The more you engage, the more rewards you accumulate! All incentives are for entertainment purposes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Secure Environment</h4>
+                            <p>Your security is our main priority. We employ advanced protection measures to safeguard your information. No financial transactions occur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Preview Section -->
+        <section class="py-5 bg-dark">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Featured Interactive Experiences</h2>
+                <div class="alert alert-warning text-center mb-5">
+                    <i class="fas fa-exclamation-triangle me-2"></i> <strong>Notice:</strong> These are interactive entertainment experiences for recreational purposes only. No real currency transactions are involved.
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%230F172A'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F8FAFC'>Mystic Quest</text><circle cx='100' cy='80' r='30' fill='%237B68EE' opacity='0.7'/><rect x='250' y='60' width='80' height='80' rx='10' fill='%2320B2AA' opacity='0.7'/></svg>" class="img-fluid" alt="Mystic Quest Interactive Experience Preview">
+                            <div class="p-4">
+                                <h4>Mystic Quest</h4>
+                                <p>Embark on an enchanting journey with this captivating interactive experience featuring special bonuses.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Explore Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%230F172A'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F8FAFC'>Crystal Hunt</text><polygon points='320,80 360,120 320,160 280,120' fill='%23FFA500' opacity='0.7'/><circle cx='150' cy='150' r='40' fill='%2320B2AA' opacity='0.7'/></svg>" class="img-fluid" alt="Crystal Hunt Interactive Experience Preview">
+                            <div class="p-4">
+                                <h4>Crystal Hunt</h4>
+                                <p>Search for concealed treasures in this exploration-themed interactive experience with progressive rewards.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Explore Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%230F172A'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F8FAFC'>Neo Sphere</text><rect x='80' y='60' width='120' height='60' rx='10' fill='%237B68EE' opacity='0.7'/><circle cx='280' cy='140' r='40' fill='%23FFA500' opacity='0.7'/></svg>" class="img-fluid" alt="Neo Sphere Interactive Experience Preview">
+                            <div class="p-4">
+                                <h4>Neo Sphere</h4>
+                                <p>Experience tomorrow with this futuristic interactive experience showcasing dazzling visual effects.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Explore Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="play.html" class="btn btn-primary">View All Experiences</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">Wingozo</h4>
+                    <p class="mb-4">The premier destination for interactive entertainment. Engage responsibly for enjoyment only.</p>
+                    <div class="footer-notice">
+                        <p class="mb-0"><strong>Important Notice:</strong> This website's content is intended for individuals aged 18 years or older. Wingozo is an interactive platform providing complimentary experiences for entertainment. No real currency is involved—users cannot wager, win, or exchange actual money through engagement. Please note that progress or achievements on this site do not indicate or guarantee success in real-money activities.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Responsible Engagement</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.gamblingtherapy.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>Gambling Therapy</text></svg>" alt="Gambling Therapy Organization Support" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>GambleAware</text></svg>" alt="GambleAware Initiative Information" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>GamStop</text></svg>" alt="GamStop Service Information" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="play.html">Experience Library</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Legal Information</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+                        <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="disclaimer.html">Disclaimer</a></li>
+                        <li class="mb-2"><a href="#responsible">Responsible Engagement</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Connect With Us</h5>
+                    <div class="d-flex mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Contact Support</h5>
+                        <p class="small mb-1">Email: support@wingozo.com</p>
+                        <p class="small">We typically respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center copyright">
+                <p>&copy; 2025 Wingozo. All rights reserved. This is an interactive entertainment website for recreational purposes only. No real currency transactions are involved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Age verification function
+        function verifyAge(isAdult) {
+            if (isAdult) {
+                document.getElementById('age-modal').style.display = 'none';
+                // Show cookie banner after age verification
+                setTimeout(function() {
+                    document.getElementById('cookie-banner').style.display = 'block';
+                }, 2000);
+            } else {
+                alert('You need to be at least 18 years old to access this platform.');
+                window.location.href = 'https://www.google.com';
+            }
+        }
+        
+        // Cookie consent function
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            // Set a cookie to remember the consent
+            document.cookie = "cookieConsent=true; max-age=2592000; path=/"; // 30 days
+        }
+        
+        // Check if user has already verified age
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('ageVerified')) {
+                document.getElementById('age-modal').style.display = 'none';
+            }
+            
+            // Check if cookie consent was already given
+            if (document.cookie.indexOf('cookieConsent=true') === -1) {
+                // Show cookie banner after a delay if age is verified
+                setTimeout(function() {
+                    document.getElementById('cookie-banner').style.display = 'block';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

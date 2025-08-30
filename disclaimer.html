@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer - Wingozo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+    <style>
+        :root {
+            --primary: #7B68EE;
+            --secondary: #20B2AA;
+            --accent: #FFA500;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --text: #1E293B;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --border-radius: 20px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1E293B 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(123, 104, 238, 0.3);
+            padding: 18px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--light);
+            text-shadow: 0 0 12px rgba(123, 104, 238, 0.6);
+        }
+        
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+        
+        .page-content {
+            padding: 110px 0;
+            min-height: 70vh;
+        }
+        
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        
+        .content-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 55px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .disclaimer-section {
+            margin-bottom: 40px;
+        }
+        
+        .disclaimer-section h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .disclaimer-list {
+            padding-left: 20px;
+        }
+        
+        .disclaimer-list li {
+            margin-bottom: 15px;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .alert-dark {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--light);
+            border-left: 4px solid var(--accent);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #0A0E1A 0%, #131725 100%);
+            padding: 3.5rem 0 1.8rem;
+            color: #F8FAFC;
+        }
+        
+        footer h4, footer h5 {
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        footer a {
+            color: #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin-right: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-4px);
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body data-site-type="interactive-entertainment" data-company="wingozo">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dice-d20 me-2"></i>Wing<span>ozo</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Experiences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Disclaimer Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="content-container">
+                <h1 class="section-title">Disclaimer</h1>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i> 
+                    <strong>Important Notice:</strong> Please read this disclaimer carefully before using our platform.
+                </div>
+                
+                <div class="content-card">
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">1. Nature of Service</h2>
+                        <p>Wingozo is an interactive entertainment platform designed purely for recreational purposes. You acknowledge and agree that:</p>
+                        <ul class="disclaimer-list">
+                            <li>No real money transactions occur on this Platform</li>
+                            <li>You cannot win actual money or valuable prizes</li>
+                            <li>All virtual items and credits have no monetary value</li>
+                            <li>Progress or achievements on this site do not indicate or guarantee success in real-money activities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">2. No Gambling Services</h2>
+                        <p>Wingozo does not offer, facilitate, or promote any form of gambling. Our platform provides simulated entertainment experiences that:</p>
+                        <ul class="disclaimer-list">
+                            <li>Do not involve wagering real money</li>
+                            <li>Do not offer cash prizes or rewards with monetary value</li>
+                            <li>Are intended solely for entertainment purposes</li>
+                            <li>Cannot be converted into real currency or tangible goods</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">3. Age Restriction</h2>
+                        <p>Access to Wingozo is restricted to individuals who are at least 18 years of age. By using our platform, you confirm that you meet this age requirement. We implement age verification measures to prevent underage access to our content.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">4. No Financial Advice</h2>
+                        <p>The content provided on Wingozo is for entertainment purposes only and should not be construed as financial, investment, or legal advice. We do not provide any recommendations or guidance regarding real-money activities.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">5. Content Accuracy</h2>
+                        <p>While we strive to provide accurate and up-to-date information, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the information, products, services, or related graphics contained on the platform for any purpose.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">6. Third-Party Links</h2>
+                        <p>Our platform may contain links to external websites that are not provided or maintained by or in any way affiliated with Wingozo. Please note that we do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">7. Limitation of Liability</h2>
+                        <p>In no event will Wingozo be liable for any loss or damage including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arising out of, or in connection with, the use of this website.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">8. Responsible Engagement</h2>
+                        <p>We encourage all users to engage with our platform responsibly. While our experiences do not involve real money, we recognize the importance of maintaining healthy entertainment habits. If you feel your engagement with our platform is becoming excessive, we recommend:</p>
+                        <ul class="disclaimer-list">
+                            <li>Setting time limits for your sessions</li>
+                            <li>Taking regular breaks</li>
+                            <li>Not using our platform as an escape from personal problems</li>
+                            <li>Seeking professional help if you feel your entertainment habits are negatively impacting your life</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">9. Jurisdictional Considerations</h2>
+                        <p>Users are responsible for ensuring that their use of Wingozo complies with all applicable laws, rules, and regulations in their jurisdiction. We make no representation that materials on the platform are appropriate or available for use in all locations.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">10. Changes to Disclaimer</h2>
+                        <p>We reserve the right to modify this disclaimer at any time. Changes will be effective immediately upon posting to the platform. Your continued use of the platform following the posting of changes constitutes your acceptance of such changes.</p>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <h2 class="text-gradient">11. Contact Information</h2>
+                        <p>If you have any questions about this disclaimer, please contact us at:</p>
+                        <p>Email: legal@wingozo.com</p>
+                        <p>We typically respond within 48 hours to legal inquiries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">Wingozo</h4>
+                    <p class="mb-4">The premier destination for interactive entertainment. Engage responsibly for enjoyment only.</p>
+                    <div class="footer-notice">
+                        <p class="mb-0"><strong>Important Notice:</strong> This website's content is intended for individuals aged 18 years or older. Wingozo is an interactive platform providing complimentary experiences for entertainment. No real currency is involved—users cannot wager, win, or exchange actual money through engagement. Please note that progress or achievements on this site do not indicate or guarantee success in real-money activities.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Responsible Engagement</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.gamblingtherapy.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>Gambling Therapy</text></svg>" alt="Gambling Therapy Organization Support" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>GambleAware</text></svg>" alt="GambleAware Initiative Information" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F8FAFC' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%230F172A'>GamStop</text></svg>" alt="GamStop Service Information" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="play.html">Experience Library</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Legal Information</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+                        <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="disclaimer.html">Disclaimer</a></li>
+                        <li class="mb-2"><a href="#responsible">Responsible Engagement</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Connect With Us</h5>
+                    <div class="d-flex mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Contact Support</h5>
+                        <p class="small mb-1">Email: support@wingozo.com</p>
+                        <p class="small">We typically respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center copyright">
+                <p>&copy; 2025 Wingozo. All rights reserved. This is an interactive entertainment website for recreational purposes only. No real currency transactions are involved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+</body>
+</html>
